@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Little Secret for You All ✨</title>
+    <style>
+        :root {
+            --bg-color: #f7f5f0;
+            --card-bg: #ffffff;
+            --text-color: #4a4a4a;
+            --accent-color: #cca7a2;
+            --accent-hover: #b8938e;
+        }
+
+        body {
+            font-family: 'Courier New', Courier, monospace;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .header {
+            text-align: center;
+            margin-top: 40px;
+            margin-bottom: 40px;
+        }
+
+        .header h1 {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+        }
+
+        .header p {
+            font-style: italic;
+            font-size: 0.9rem;
+            opacity: 0.8;
+            max-width: 600px;
+            line-height: 1.5;
+        }
+
+        .grid-container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+            max-width: 500px;
+            width: 100%;
+            margin-bottom: 50px;
+        }
+
+        @media (min-width: 600px) {
+            .grid-container {
+                max-width: 700px;
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        @media (min-width: 900px) {
+            .grid-container {
+                max-width: 1000px;
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        .letter-card {
+            background: var(--card-bg);
+            border: 1px solid #e0e0e0;
+            border-radius: 12px;
+            padding: 25px 15px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+        }
+
+        .letter-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px rgba(0,0,0,0.05);
+        }
+
+        .icon {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+            display: inline-block;
+            transition: transform 0.3s ease;
+        }
+
+        .letter-card:hover .icon {
+            transform: scale(1.2) rotate(5deg);
+        }
+
+        .name {
+            font-weight: bold;
+            font-size: 1rem;
+            margin-bottom: 15px;
+            letter-spacing: 1px;
+        }
+
+        .btn-open {
+            background-color: var(--accent-color);
+            color: white;
+            border: none;
+            padding: 8px 18px;
+            border-radius: 20px;
+            font-family: inherit;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .btn-open:hover {
+            background-color: var(--accent-hover);
+        }
+
+        /* Modal Pop-up */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(4px);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        .modal-content {
+            background: var(--card-bg);
+            padding: 30px 25px;
+            border-radius: 16px;
+            max-width: 450px;
+            width: 100%;
+            position: relative;
+            box-shadow: 0 20px 25px rgba(0,0,0,0.1);
+            max-height: 85vh;
+            overflow-y: auto;
+            white-space: pre-line;
+            line-height: 1.6;
+            text-align: center; /* Supaya isi modal rata tengah */
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            opacity: 0.5;
+        }
+
+        .close-btn:hover {
+            opacity: 1;
+        }
+
+        .modal-name {
+            font-size: 1.3rem;
+            font-weight: bold;
+            margin-bottom: 15px;
+            border-bottom: 1px dashed var(--accent-color);
+            padding-bottom: 10px;
+        }
+
+        /* Style untuk Foto di Dalam Surat */
+        .modal-img {
+            width: 100%;
+            max-height: 250px;
+            object-fit: cover; /* Biar fotonya kepotong rapi ga penyet */
+            border-radius: 8px;
+            margin-bottom: 15px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+        }
+
+        .modal-text {
+            text-align: left; /* Teks surat tetap rata kiri agar rapi dibaca */
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h1>Hi Everyone! 🤍</h1>
+        <p>Hai cerusss!!! Karena kemarin nggak sempat bagi-bagi surat kertas, ini versi web khusus buat kalian. Cukup masukkan PIN rahasia yang udah aku kirim via PC untuk buka kotak suratmu ya!</p>
+    </div>
+
+    <div class="grid-container">
+        <!-- 12 KARTU SURAT -->
+        <div class="letter-card" onclick="checkPassword('t1')"><span class="icon">🔒</span><div class="name">Almera</div><button class="btn-open">Buka</button></div>
+        <div class="letter-card" onclick="checkPassword('t2')"><span class="icon">🔒</span><div class="name">Bunga</div><button class="btn-open">Buka</button></div>
+        <div class="letter-card" onclick="checkPassword('t3')"><span class="icon">🔒</span><div class="name">Cinta</div><button class="btn-open">Buka</button></div>
+        <div class="letter-card" onclick="checkPassword('t4')"><span class="icon">🔒</span><div class="name">Darin</div><button class="btn-open">Buka</button></div>
+        <div class="letter-card" onclick="checkPassword('t5')"><span class="icon">🔒</span><div class="name">Jade</div><button class="btn-open">Buka</button></div>
+        <div class="letter-card" onclick="checkPassword('t6')"><span class="icon">🔒</span><div class="name">Juliani</div><button class="btn-open">Buka</button></div>
+        <div class="letter-card" onclick="checkPassword('t7')"><span class="icon">🔒</span><div class="name">Kayla</div><button class="btn-open">Buka</button></div>
+        <div class="letter-card" onclick="checkPassword('t8')"><span class="icon">🔒</span><div class="name">Marsya</div><button class="btn-open">Buka</button></div>
+        <div class="letter-card" onclick="checkPassword('t9')"><span class="icon">🔒</span><div class="name">Salma</div><button class="btn-open">Buka</button></div>
+        <div class="letter-card" onclick="checkPassword('t10')"><span class="icon">🔒</span><div class="name">Shakila</div><button class="btn-open">Buka</button></div>
+        <div class="letter-card" onclick="checkPassword('t11')"><span class="icon">🔒</span><div class="name">Shalma</div><button class="btn-open">Buka</button></div>
+        <div class="letter-card" onclick="checkPassword('t12')"><span class="icon">🔒</span><div class="name">Shinta</div><button class="btn-open">Buka</button></div>
+    </div>
+
+    <!-- Struktur Pop-up -->
+    <div id="letterModal" class="modal" onclick="closeLetter(event)">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <span class="close-btn" onclick="document.getElementById('letterModal').style.display='none'">&times;</span>
+            <div id="modalName" class="modal-name"></div>
+            <img id="modalImage" class="modal-img" src="" alt="Memory Photo">
+            <div id="modalBody" class="modal-text"></div>
+        </div>
+    </div>
+
+    <script>
+        // --- ATUR PIN, NAMA, FOTO, DAN SURAT DI SINI ---
+        const dataSurat = {
+            t1: { 
+                name: "Almerr", 
+                password: "OPOR", 
+                image: "foto 1.jpg.jpeg", // Ganti dengan nama file foto kamu
+                text: "Hai Almerrr jujur ga kerasa banget ih udh mau jadi anak koss apalagi anak 2009 inii wkwkwkwk. Makasih ya merr uda mau ngajarin aku mtk, kimia, banyak banget lahh. Jujur aku seneng bangett bisa temenan deket sama kamuuu karna km lucu, pintar, kosyak, banyak lahh. Selama SMA ini banyak banget memori sama kamuu misalnya waktu kerkom dirumah kamuu (mungkin ini awal kita jadi makin deket?) terus kaya dikelas bareng nonton horor, belajar, ketawa, dll.\n\nSekarang kita udah berpisah buat ngejar cita2 yang kita impikan. Pesannya buat kamu semoga di UNPAD kamu bisa memiliki prestasi yang lebih banyak lagi dibanding SMA, masih selalu aktif di saluran (jangan sering ganti saluran), jangan nunda2 makan, jangan keseringan beli brush pen, lucu terus, semangat terus ya belajarnya, dan yang paling penting dijaga ya pergaulannya disanaa jangan sampe jadi blonde WKWKWK. Semoga di akhir perjuangan kita di kampus masing2 kita bisa mendapatkan nilai yang terbaik dan bisa mendapatkan pekerjaan yang kita impikan. SEE U ON TOP ALMERRR, LOVE U" 
+            },
+            t2: { 
+                name: "Bunga A", 
+                password: "MIE AYAM", 
+                image: "foto 2.jpg.jpeg", 
+                text: "Hai bungaa, foto ini diambil buat bukti mengerjakan MTL ke pa momon WKWKWK dan waktu itu juli sama darin ga sekolah deh kalo gasalah jadinya kita duduk bareng. Sekarang kita udah mau pisah untuk kuliah. Waktu tuh kaya cepet banget ya perasaan kmrn baru kenalan di kelas, makan mie ayam dirumah kamu (jujur itu seruuu), daftar les karna susah fisikanya, belajar bareng di cafe buat tka, belajar di bk, sampe belajar UTBK barenggg, jajan bareng di mirelii, masih banyak poll WKKWKW. Sekarang kamu udah jadi maba unsoed sangat kerennn wkwkwkw. Kangen deh kita bercanda ber 4, ngobrol2, ghibah, dll.\n\n Pesannya buat kamu : Semangat ya mengejar mimpinya di unsoed, sehat selalu, jangan males makan, jajannya jangan pedes2, jaga pergaulan, jangan lupa life update atau mau cerita2 juga boleh bangettt,jangan lupain ibadahh, selalu andalkan Allah yaa, dan jangan lupain aku yg imut ini yahh WKWKWK. Semoga perjuangan keras kamu dikampus membuahkan hasil yang setara dengan kerja kerasmu!!!. SEE U ON TOP BUNGG, LOVE U " 
+            },
+            t3: { 
+                name: "Cikess", 
+                password: "POLBAN", 
+                image: "foto 3.jpg.jpeg ", 
+                text: "Hai Cikesss, cepet banget ih 3 tahun tehh wkwkwk. Sekarang kita akan mulai perjalan dari cerita masing2 untuk mengejar mimpi. Sekarang kamu udah jadi maba Polban (asoyyy). Jujur aku gaada lagi foto ber2 maaf yah aib WKWKWK. Makasih ya cikes atas 3 tahunnya, menurut aku kamu tuh dewasa bangett di umur segini, kamu tegas dan berani jika ada anak kelas yang salah. Kamu juga keliatan banget sangat aktif di organisasi, berbaur dengan banyak orang, dan kamu tuh asik bangettt. Tetep bawa kelebihan itu yaa apalagi di kampus tuh sangat butuh orang yang seperti kamuu.\n\n Pesan : yang paling penting adalah jaga kesehatan kamu yaa, jaga pergaulan, semangat terus belajarnya, sering life update di saluran, aktif di kampus yaa (tapi harus seimbang antara organisasi dan kelas), nanti kalau kamu mau cerita2 ke aku boleh bangett. Pokoknya aku seneng banget bisa kenal sama kamuuu. SEE U ON TOP, LOVE U"
+             },
+            t4: { 
+                name: "Darinn", 
+                password: "TTH UNSIL", 
+                image: "foto 4.jpg.jpeg", 
+                text: "DARINNN, OMAGAA KITA UDH KULIAHH. Aku masih inget waktu mau wawancara ketua micro angkata kitaaa. Nunggu dari pagi, taunya mulainya agak telaat, ngeliat PK lagi marah2 karna sidang apa yah lupaa hehe. Kalau ada acara micro tuh minta TTD pa Aziz WKWKWK. Sekarang kita udh mengejar impian masing2.\n\n Sekarang kita udh mau berpisah karna kuliahh. Makasih yah Darin udh sabar menghadapi akuu, ngajarin akuu, selalu ngasih jawaban, banyak lahh. Maafin yah kalau nyebelin, jail, atau apalah yang yg menyinggung kamuu. Nanti kalau aku ke Tasik kita main sama foto pake almet yukss, XIXIXIX. See u on top darinnn, nanti aku tunggu kamu cerita tentang pasien yg kamu temui mulai dari yg kocak, sedih, ataupun terharuu. Nanti kalau kangen telpon yahhh. Oiya, nanti kamu dikampus semoga dapet temen yang baik, pergaulan yang baik, mendapat dosen yang baikk, dan jangan jadi nakal yahhh. LOVE UUU" 
+            },
+            t5: { 
+                name: "Jade", 
+                password: "PACAR R", 
+                image: "foto 5.jpg.jpeg", 
+                text: "Haii jett, aku inget km Waktu mpls maju kedepann ngejawab pertanyaan gituu. Disitu aku kenal kayak ih anak BPK kayaknya ga asing. Terus waktu awal masuk kelas aku sempet duduk bareng kamuu. Kita waktu kelas 10 suka nyumput karna malas ke perpus waktu sholat. Waktu kelas 11-12 udh lebih santai karna kita bisa ngeles dan suka pura2 jalan ke perpus tp balik lagi ke kelas WKWKWK. Pokoknya banyak memori sama kamu selama di SMA. Sekarang kamu udh jadi anak Aktuaria di UGM, ASOYYY. \n\n Sekarang kita udh pisah karna mau kuliah dan mengerjar impian masing2. Thankyou jet atas cerita seru di masa2 SMA ini, nyumput bareng, jajan abis sekolah agama, pokoknya sm kamu jadi deg2an WKWKWK karna takut ada guru juga. Selama nanti kuliah jangan lupain aku yg imut ini yahh. Nanti disana jaga pergaulan, jaga badan, jangan ngikut2 yang ga bener, tetep ibadah, inget sama Tuhan, pokoknyna mah jangan ikut2an yg ga bener sampe merusak dirii yahh. SEE U ON TOP JETT, LOVEEE U"
+            },
+            t6: { 
+                name: "Juliani", 
+                password: "CHAIRMATE", 
+                image: "foto 6.jpg.jpeg", 
+                text: "HAI JULIII, GIMANA KABARNYAAA?. KAMU KEREN BANGET IHH BERUSAHA DENGAN KERAS DEMI PTN ITUUU. Jujur aku bangga banget lhoo dengan usaha kamu selama ini yg udh ditolak 6x. Kamu masih mau belajar dengan keras diantara temen2 yang udah nganggur (termasuk akuu wkwkwk). Makasih ya jull udah mau jadi chairmate aku selama SMA. Aku baru dapet temen yang beda kepercayaan dengan aku dan sedeket inii. Pokoknya aku bener2 sayang banget nget ngett sama kamuuuuuu. Banyak banget memori aku sama kamuuu mulai dari di sekolah kamu curhat2 tentang percintaan dari yg dulu sering vc dikelas KWWKWK sampe sekaranggg, kita ketawa2 barengg, kita ngejudge guru, ulangan ngerjain barengg, kita nongki untuk belajar TKA, les bareng di mirel dan jajan barenggg, belajar TKA di Fore, nonton bioskop, banyak banget lahh pokoknyaaa. \n\n Maaf ya jull kalo ulangan kadang aku tuh marah2 atau ga ngasih jawaban ke kamuu, karna aku tau sebenernya kamu tuh pinterr cuma kalah sama rasa mager kamuuu. Maaf juga kalau aku nyebelin, jail, marah2, banyak lahh WKWKWWK. Sekarang kita udah pisah untuk mulai kuliahh, sehat2 ya julii disanaa, jangan makan yang pedes2, jangan makan yang aneh2, jaga pergaulan yaa, jangan FOMO, kalau kamu dibuli atau mau curhat boleh bangett chat aku atau telfon yaa. SEE U ON TOP JULIII, LOVE U SO MUCHHHH" 
+            },
+            t7: { 
+                name: "Kayla", 
+                password: "PACAR RYUL?", 
+                image: "foto 7.jpg.jpeg", 
+                text: "Hai athayaa, aku gatau ih kt kenapa bisa dekettt wkkwkwk. Ga kerasa ya kita udh jadi anak kuliahh. Makasih yaa Athayaa udah mau berteman sama akuu. Maaf yah kalau aku ada salah sama kamuu, suka males piket HEHEHE. Disana sehat2 yahh, jaga pergaulan, jaga badan, jangan ngikut yang aneh2, suksesss, aktif yah dikampuss. SEE U ON TOP, LOVEE U"
+             },
+            t8: { 
+                name: "Marsya", 
+                password: "TEL U", 
+                image: "foto 8.jpg.jpeg", 
+                text: "Haii syaa, ga kerasa ya udh 3 tahunn. Kalo denger ipad tuh selalu inget kamuu wkwkwk. Mulai dari nonton film Waktu jamkos, main roblox, banyak lahh wkwkwk. Sekarang kita udh pisah buat kulyeahh dan u jadi anak bandungss, asoyyy. Sehat2 yaa selama kuliah, jangan jajan yg aneh2, jaga pergaulan yaa. Sorry ya kalau aku ada salah/nyebelin ke kamuu. SEE U ON TOP SYAA, LOVEE U" 
+            },
+            t9: { 
+                name: "Salma", 
+                password: "YUJIEM", 
+                image: "foto 9.jpg.jpeg", 
+                text: "Haii sall, udah jadi anak yujiem eyy. Makasihh yaa udah jadi bagian dari cerita SMA. Sorry ya kalau aku ada salah atau nyebelin sama kamuu. Semangat terus di ugmnyaa, sehat, jaga pergaulan yaa, suksess. SEE U ON TOP SALL, LOVEE U" 
+            },
+            t10: { 
+                name: "Shakila", 
+                password: "S2 UNPAD", 
+                image: "foto 10.jpg.jpeg", 
+                text: "Haiii shakk, perasaan baru kemaren kita ke gulpad dan try out TKA WKWKWK. Semangat yahh di poltekkesnyaa, sehat teruss, jaga pergaulann, aktif yaa di kampuss. Terimakasih ya shakk udah mau belajar dan kita jadi 1 partner di organisasiii. Maaf ya shak kalau aku nyebelin/jail ke kamuuu. SEE U ON TOP SHAKK, LOVEEE "
+            },
+            t11: { 
+                name: "Shalma", 
+                password: "SHALMA", 
+                image: "foto 11.jpg.jpeg", 
+                text: "Hai shall, kamu keren bangett berani kuliah di luar pulauuu. Jujur Waktu denger tuh kaya shock karna jauh bangettt huhuhuu. Makasih ya shall udah jadi temen selama SMA, udh mau jawab kalua aku nanyaa. Sorry ya kalau aku punya salah atau nyebelinn. Semangat teruss di perkuliahannyaa, jaga Kesehatan, jaga pergaulann, suksess yaa. Btw maaf fotonya pake inii WKWKKWKW. SEE U ON TOP SHALL, LOVEE U" 
+            },
+            t12: { 
+                name: "Shinta", 
+                password: "OH YAH", 
+                image: "foto 12.jpg.jpg", 
+                text: "Hai shinn, udah jadi anak FTSL ajahh nihh. Nanti gaada yang bilang OH YAH lagii WKWKWK. Ga kerasa yahh udah 3 tahunn, rasanya kemaren kita baru kerkom dirumah ema. Sekarang kita udh mulai sibuk pindahan buat kuliahhh. Thankyou Shintaa udah sabar ngadepin aku kalau aku banyak nanya ke kamuuu. Sorry ya kalau aku ada salah/nyebelin ke kamuu. Disana jaga Kesehatan yaa, jaga pergaulann, makin rajin ibadahanyaa, jadi Shinta yang aku kenal dan menjadi yg lebih baik lagiii. Semangat terus di ITB nyaa. SEE U ON TOP SHINNN, LOVEEE U" 
+            }
+        };
+
+        function checkPassword(key) {
+            const input = prompt("Masukkan PIN Rahasia untuk membuka surat ini:");
+            if (input === null) return;
+            
+            if (input === dataSurat[key].password) {
+                openLetter(dataSurat[key].name, dataSurat[key].image, dataSurat[key].text);
+            } else {
+                alert("PIN salah! Kamu nggak bisa mengintip surat ini 😜");
+            }
+        }
+
+        function openLetter(name, imgUrl, text) {
+            document.getElementById('modalName').innerText = "Untuk: " + name;
+            document.getElementById('modalImage').src = imgUrl;
+            document.getElementById('modalBody').innerText = text;
+            document.getElementById('letterModal').style.display = 'flex';
+        }
+
+        function closeLetter(event) {
+            if(event.target.id === 'letterModal') {
+                document.getElementById('letterModal').style.display = 'none';
+            }
+        }
+    </script>
+</body>
+</html>
